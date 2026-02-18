@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F0F0F;
+  /* Matte Black */
+  --foreground: #F5F5F5;
+  /* Soft White */
+  --primary: #D4AF37;
+  /* Luxury Gold */
+  --secondary: #1A1A1A;
+  /* Dark Gray */
+  --accent: #D4AF37;
+  /* Luxury Gold */
+  --card-bg: #1A1A1A;
+  /* Dark Gray for cards */
+}
+
+body {
+  background: linear-gradient(to bottom, #0F0F0F, #1A1A1A);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .hero-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-top: 1px solid rgba(212, 175, 55, 0.5);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.5),
+      0 0 15px rgba(212, 175, 55, 0.1),
+      inset 0 0 20px rgba(255, 255, 255, 0.02);
+    @apply rounded-[2rem] relative overflow-hidden transition-all duration-300;
+  }
+
+  .hero-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+        transparent,
+        rgba(255, 255, 255, 0.08),
+        transparent);
+    transform: skewX(-25deg);
+    animation: shine 8s infinite;
+  }
+
+  .card-gloss {
+    background: linear-gradient(145deg, rgba(26, 26, 26, 0.9) 0%, rgba(15, 15, 15, 0.9) 100%);
+    @apply border border-[#2A2A2A] backdrop-blur-md;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px #2A2A2A inset;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px #2A2A2A inset;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15), 0 0 0 1px #D4AF37 inset;
+  }
+
+  @keyframes shine {
+    0% {
+      left: -100%;
+    }
+
+    20% {
+      left: 200%;
+    }
+
+    100% {
+      left: 200%;
+    }
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #D4AF37 0%, #E5C158 100%);
+    position: relative;
+    overflow: hidden;
+    @apply text-black px-8 py-3 rounded-full font-bold transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow:
+      0 4px 15px rgba(212, 175, 55, 0.3),
+      inset 0 2px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #E5C158 0%, #D4AF37 100%);
+    box-shadow:
+      0 8px 25px rgba(212, 175, 55, 0.5),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.6s, opacity 0.6s;
+  }
+
+  .btn-primary:active::before {
+    transform: scale(1);
+    opacity: 1;
+    transition: 0s;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-[#D4AF37] border border-[#D4AF37] px-8 py-3 rounded-full font-bold hover:bg-[#D4AF37]/10 transition-all duration-300 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-[#2A2A2A] outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-all bg-[#1A1A1A] text-white placeholder-gray-500;
+  }
+}
